@@ -3,6 +3,19 @@
 本文件记录 Gemtek Brightspeed 固件仓库的重要功能、稳定性和维护变更。常规的
 ImmortalWrt 上游合并不逐项展开，仅记录会影响本设备构建或运行行为的内容。
 
+## 2026-12-03
+
+### Linux 7.3.7 内核升级
+
+- 将目标内核从 7.3.4 升级到 7.3.7，更新 `target/linux/generic/kernel-7.3` 的
+  `LINUX_VERSION` 与 `LINUX_KERNEL_HASH`（hash 由 7.3.7 tarball 重新计算）。
+- 删除两个 7.3.7 已合入上游的 backport：`706-04`（flowtable 改用
+  `skb_vlan_tag_get_id()`）与 `786-01`（`phy_detach_internal()` 已存在）。
+- 刷新上下文漂移的补丁：`452`（efi code style，计入新增的 PTE LBA 检查）、
+  `675-03`（`DEBUG_NET_WARN_ON_ONCE`）、`675-04`（egress VLAN 注入点随
+  `skb_set_transport_header()` 调整）。
+- 验证：`make target/linux/prepare` 通过；未执行完整固件构建。
+
 ## 2026-11-12
 
 ### Linux 7.3.3 初始移植
